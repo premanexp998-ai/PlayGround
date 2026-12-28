@@ -87,8 +87,24 @@ ctx.fillStyle='#090f15';poly([[-78,-66],[-64,-71],[-56,-59],[-56,-54],[-76,-54]]
 wheel(-91,-24,1.03);wheel(91,-24,1.03);
 // lower chassis
 poly([[-111,-14],[-99,-42],[-75,-62],[-51,-76],[-31,-82],[31,-82],[51,-76],[75,-62],[99,-42],[111,-14],[100,-2],[-100,-2]],gradient(0,-80,0,0,[[0,'#080e15'],[.45,'#222c35'],[1,'#070b10']]));
-// main sculpted body panels
-poly([[-105,-17],[-93,-43],[-67,-64],[-43,-80],[-22,-85],[22,-85],[43,-80],[67,-64],[93,-43],[105,-17],[93,-7],[-93,-7]],gradient(0,-88,0,-6,[[0,'#9de9ff'],[.08,'#248cba'],[.22,'#1c5f8c'],[.44,'#101d2d'],[.7,'#0578a9'],[.88,'#0e2939'],[1,'#101820']]));
+// Main low-poly metallic diamond-blue body shell
+const shell=[[-105,-17],[-93,-43],[-67,-64],[-43,-80],[-22,-85],[22,-85],[43,-80],[67,-64],[93,-43],[105,-17],[93,-7],[-93,-7]];
+poly(shell,gradient(-8,-88,9,-6,[[0,'#9deaff'],[.07,'#28b9f1'],[.19,'#086cae'],[.34,'#064478'],[.48,'#071b35'],[.67,'#087eb9'],[.83,'#20b2e4'],[1,'#081b2d']]));
+// Faceted metallic flake planes; a few large polygons keep the finish light on low-end devices
+ctx.save();ctx.beginPath();ctx.moveTo(shell[0][0],shell[0][1]);for(let i=1;i<shell.length;i++)ctx.lineTo(shell[i][0],shell[i][1]);ctx.closePath();ctx.clip();ctx.globalAlpha=.48;
+poly([[-93,-43],[-67,-64],[-36,-67],[-54,-42],[-79,-34]],'#54dcff');
+poly([[-67,-64],[-43,-80],[-22,-85],[-36,-67]],'#b1f5ff');
+poly([[-36,-67],[-4,-73],[-20,-43],[-54,-42]],'#1265a7');
+poly([[-4,-73],[22,-85],[43,-80],[20,-63]],'#3dc9f4');
+poly([[22,-85],[43,-80],[67,-64],[39,-61]],'#0c4e87');
+poly([[67,-64],[93,-43],[78,-34],[47,-45]],'#70e8ff');
+poly([[-79,-34],[-54,-42],[-34,-19],[-72,-22]],'#22a5d9');
+poly([[78,-34],[47,-45],[35,-19],[72,-22]],'#1685c2');ctx.restore();
+// Clear-coat reflection: animated softbox sweep clipped to the body, no costly post-processing
+ctx.save();ctx.beginPath();ctx.moveTo(shell[0][0],shell[0][1]);for(let i=1;i<shell.length;i++)ctx.lineTo(shell[i][0],shell[i][1]);ctx.closePath();ctx.clip();
+ctx.fillStyle=gradient(0,-88,0,-6,[[0,'#ffffff8c'],[.16,'#c7f7ff35'],[.43,'#8bdfff0a'],[1,'#ffffff00']]);ctx.fillRect(-112,-88,224,82);
+const glintX=((t*.045)%310)-155;poly([[glintX-15,-87],[glintX+5,-87],[glintX-38,-7],[glintX-58,-7]],'#d6faff20');
+ctx.globalAlpha=.75;ctx.strokeStyle='#e3fbff';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(-79,-51);ctx.lineTo(-53,-69);ctx.lineTo(-34,-75);ctx.moveTo(79,-51);ctx.lineTo(53,-69);ctx.lineTo(34,-75);ctx.stroke();ctx.restore();
 // body side facets blue + red pinstripes
 poly([[-105,-17],[-93,-43],[-79,-51],[-72,-22],[-86,-9]],gradient(-100,-45,-74,-10,[[0,'#04121d'],[.4,'#16b6e4'],[1,'#092438']]));poly([[105,-17],[93,-43],[79,-51],[72,-22],[86,-9]],gradient(100,-45,74,-10,[[0,'#04121d'],[.4,'#16b6e4'],[1,'#092438']]));
 poly([[-96,-34],[-81,-51],[-73,-48],[-85,-24],[-101,-18]],'#f33d4b');poly([[96,-34],[81,-51],[73,-48],[85,-24],[101,-18]],'#f33d4b');
