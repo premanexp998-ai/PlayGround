@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071322">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2b'/%3E%3Cpath d='M38 5 15 36h15l-4 23 24-34H35z' fill='%23ffda78'/%3E%3C/svg%3E">
+<title>SLASH RXO RACING</title>
+<style>
+:root{color-scheme:dark;--gold:#ffda78;--cyan:#6ce7ff;--panel:#0d1b2b;--muted:#91a7ba}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06111e;color:#eef6ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 50% -18%,#203d58 0,#0a1a2a 50%,#050d17 100%)}
+.game{width:min(100vw,1120px);height:100dvh;margin:auto;padding:clamp(8px,1.5vh,16px) clamp(12px,2.4vw,28px) clamp(7px,1.2vh,13px);display:grid;grid-template-rows:auto minmax(150px,1fr) auto auto auto;gap:clamp(7px,1.35vh,13px);position:relative}
+.top{text-align:center;position:relative;z-index:2;line-height:1}.title{font-weight:1000;font-size:clamp(24px,4.2vh,42px);letter-spacing:.13em;color:#ffe29a;text-shadow:0 2px 0 #9c671d,0 4px 0 #523515,0 8px 18px #000b,0 0 24px #ffbd4c4a}.title .slash{color:#fff3cb}.subtitle{margin-top:7px;color:#dce7f1;font-size:clamp(10px,1.55vh,14px);letter-spacing:.16em;font-weight:650;text-transform:uppercase}.subtitle b{color:#fff}
+.scene{position:relative;overflow:hidden;border:1px solid #b5d8ff25;border-radius:20px;background:#a2d4f4;box-shadow:0 16px 38px #0008,inset 0 1px #ffffff42;min-height:0}
+#world{width:100%;height:100%;display:block}.scene:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 44px #07152552,inset 0 1px #ffffff40}.scene-label{position:absolute;top:12px;left:14px;display:flex;align-items:center;gap:8px;color:#f6fbff;text-shadow:0 2px 5px #071827;font-weight:800;font-size:10px;letter-spacing:.18em}.live-dot{height:7px;width:7px;border-radius:50%;background:#75ffc4;box-shadow:0 0 10px #75ffc4}.scene-chip{position:absolute;top:10px;right:12px;color:#fff;background:#07182766;border:1px solid #ffffff44;border-radius:30px;padding:6px 10px;font-size:9px;font-weight:800;letter-spacing:.13em;backdrop-filter:blur(8px)}
+.hud{display:grid;grid-template-columns:1fr minmax(160px,2fr) 1fr;align-items:center;gap:14px;padding:0 10px}.stat{color:#93a9bd;font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.stat strong{display:block;color:#e8f4ff;font-size:12px;letter-spacing:.05em;margin-top:3px}.stat.right{text-align:right}.speed{text-align:center;white-space:nowrap;line-height:1}.speed-number{font-variant-numeric:tabular-nums;font-weight:950;font-size:clamp(28px,5vh,46px);letter-spacing:.02em;color:var(--gold);text-shadow:0 2px 0 #8e6323,0 6px 15px #0009}.speed-number small{font-size:.34em;letter-spacing:.16em;margin-left:5px;color:#fff0c5}.meter{height:5px;margin:8px auto 0;width:min(100%,360px);border-radius:8px;background:#ffffff1a;overflow:hidden;box-shadow:inset 0 1px 3px #0008}.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#35dc8b 0%,#f6d35b 62%,#ff664a 100%);border-radius:inherit;box-shadow:0 0 11px #ffd65f99;transition:width .12s linear}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}.control{height:clamp(48px,8.5vh,70px);border:1px solid #ffffff27;border-radius:15px;position:relative;display:flex;align-items:center;justify-content:center;gap:9px;color:white;font:900 clamp(14px,2.25vh,19px)/1 inherit;letter-spacing:.1em;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #0007,0 9px 16px #0005,inset 0 1px #ffffff50;transition:transform .08s,filter .1s,box-shadow .08s;overflow:hidden}.control:before{content:"";position:absolute;inset:0 0 53%;background:linear-gradient(#ffffff25,transparent);pointer-events:none}.control:active,.control.pressed{transform:translateY(4px);box-shadow:0 1px 0 #0008,0 3px 8px #0006,inset 0 1px #ffffff45;filter:brightness(1.13)}.control span,.control svg{position:relative}.gas{background:linear-gradient(145deg,#39d986,#087b4d 75%);border-color:#85ffc05c}.brake{background:linear-gradient(145deg,#ff6d68,#a32037 78%);border-color:#ffb1a34f}.nos{background:linear-gradient(145deg,#ffbc48,#d75a16 77%);border-color:#ffe18a66}.steer,.pause{background:linear-gradient(145deg,#50657a,#202f40 78%);border-color:#c4d6e544}.ctrl-icon{width:19px;height:19px;fill:currentColor;opacity:.95}.action-row .control{height:clamp(43px,7.2vh,60px);font-size:clamp(12px,1.8vh,16px);border-radius:13px}.pause.is-paused{background:linear-gradient(145deg,#d9a83b,#805a1b 80%)}.footer{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,26px);color:#8296aa;font-size:9px;letter-spacing:.16em;font-weight:750;text-transform:uppercase}.footer b{color:#b4c9d9}.footer .sep{height:3px;width:3px;border-radius:50%;background:#4f6c83}
+.orientation{display:none;position:fixed;inset:0;z-index:10;background:#071322;align-items:center;justify-content:center;text-align:center;padding:30px;color:#fff}.orientation div{max-width:260px}.orientation .rotate{font-size:38px;margin-bottom:12px}.orientation strong{display:block;letter-spacing:.12em}.orientation p{color:#9fb1c3;font-size:13px;line-height:1.55}
+.paused{position:absolute;z-index:3;inset:0;display:none;align-items:center;justify-content:center;background:#08172952;color:#fff;font-size:clamp(20px,4vh,36px);font-weight:950;letter-spacing:.22em;text-shadow:0 3px 14px #000}.paused.show{display:flex}
+@media (orientation:portrait){.orientation{display:flex}.game{visibility:hidden}}
+@media(max-height:500px) and (orientation:landscape){.game{padding-top:5px;padding-bottom:5px;gap:5px;grid-template-rows:auto minmax(130px,1fr) auto auto auto}.title{font-size:23px}.subtitle{margin-top:4px}.control{height:44px}.action-row .control{height:39px}.scene{border-radius:14px}.hud{gap:7px}.meter{margin-top:5px}.footer{font-size:8px}}
+</style>
+</head>
+<body>
+<main class="game" aria-label="Slash RXO Racing game">
+<header class="top"><div class="title"><span class="slash">SLASH</span> RXO RACING</div><div class="subtitle">CAR: <b>TX166RC</b> &nbsp;·&nbsp; V12 Twin Turbo &nbsp;·&nbsp; 3D HD</div></header>
+<section class="scene" aria-label="Racing view"><canvas id="world" aria-label="TX166RC racing along a mountain city road"></canvas><div class="scene-label"><i class="live-dot"></i> LIVE DRIVE</div><div class="scene-chip">EXTREME · 3D HD</div><div id="paused" class="paused">PAUSED</div></section>
+<section class="hud" aria-label="Speedometer"><div class="stat">Power<strong>V12 · TWIN TURBO</strong></div><div class="speed"><div class="speed-number"><span id="speed">0</span><small>KM/H</small></div><div class="meter"><div class="meter-fill" id="meter"></div></div></div><div class="stat right">Top speed<strong>380 KM/H</strong></div></section>
+<section class="controls drive-row" aria-label="Throttle controls">
+<button class="control gas" data-action="gas" aria-label="Gas, accelerate by 10"><svg class="ctrl-icon" viewBox="0 0 24 24"><path d="M12 3 5.5 13h4L8 21l10.5-12h-5L16 3z"/></svg><span>GAS +10</span></button>
+<button class="control brake" data-action="brake" aria-label="Brake, slow by 20"><svg class="ctrl-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm-1.5 2h3v7h-3zm0 9h3v2h-3z"/></svg><span>REM −20</span></button>
+<button class="control nos" data-action="nos" aria-label="NOS boost by 50"><svg class="ctrl-icon" viewBox="0 0 24 24"><path d="M13.5 2C14 6 11 7 12 10c-1.8-.5-2.7-2-2.5-4C6.5 9 5 12 6 16a6.1 6.1 0 0 0 12 0c.5-4-1.5-7.5-4.5-10 .2 2-1 3.2-2 3.7C12.5 7.7 14 5.2 13.5 2ZM12 19a2.5 2.5 0 0 1-2.5-2.5c0-1.4.8-2.2 1.8-3.4.3 1.3 1.1 1.7 1.7 2.3.8.8 1.5 1.4 1.5 2.2A2.5 2.5 0 0 1 12 19Z"/></svg><span>NOS +50</span></button>
+</section>
+<section class="controls action-row" aria-label="Steering and game controls">
+<button class="control steer" data-action="left" aria-label="Steer left"><svg class="ctrl-icon" viewBox="0 0 24 24"><path d="m14.7 4.3-1.4-1.4L3.2 13l10.1 10.1 1.4-1.4L7 14h14v-2H7z"/></svg><span>LEFT</span></button>
+<button class="control pause" data-action="pause" aria-label="Pause game"><svg class="ctrl-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg><span>PAUSE</span></button>
+<button class="control steer" data-action="right" aria-label="Steer right"><span>RIGHT</span><svg class="ctrl-icon" viewBox="0 0 24 24"><path d="m9.3 4.3 1.4-1.4L20.8 13 10.7 23.1l-1.4-1.4L17 14H3v-2h14z"/></svg></button>
+</section>
+<footer class="footer"><span>MODE: <b>TEST</b></span><i class="sep"></i><span>GRAPHIC: <b>EXTREME 3D HD</b></span><i class="sep"></i><span><b>HORIZONTAL</b></span></footer>
+</main>
+<div class="orientation"><div><div class="rotate">↻</div><strong>ROTATE TO LANDSCAPE</strong><p>SLASH RXO RACING is designed for a wide-screen drive.</p></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d',{alpha:false}),speedEl=document.getElementById('speed'),meter=document.getElementById('meter'),pausedOverlay=document.getElementById('paused');
+let w=0,h=0,dpr=1,speed=0,steer=0,steerTarget=0,paused=false,boost=0,braking=0,last=0,travel=0,shake=0;
+const particles=[];const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=Math.max(1,r.width);h=Math.max(1,r.height);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(canvas);resize();
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function poly(points,fill,stroke=null,line=1){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}}
+function gradient(x0,y0,x1,y1,stops){const g=ctx.createLinearGradient(x0,y0,x1,y1);for(const [p,c] of stops)g.addColorStop(p,c);return g}
+function cloud(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#fff9';ctx.shadowColor='#fff8';ctx.shadowBlur=15;ctx.beginPath();ctx.ellipse(0,4,43,10,0,0,Math.PI*2);ctx.ellipse(-18,0,17,12,0,0,Math.PI*2);ctx.ellipse(2,-7,22,18,0,0,Math.PI*2);ctx.ellipse(23,1,18,12,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+function mountain(points,fill){poly(points,fill);ctx.save();ctx.globalAlpha=.27;for(let i=1;i<points.length-1;i++){poly([[points[i-1][0],points[i-1][1]],[points[i][0],points[i][1]],[points[i][0]+(points[i-1][0]-points[i][0])*.18,points[i][1]+25]],'#e4f2f4');}ctx.restore()}
+function skyline(base,far){const gap=far?27:18;for(let x=-10;x<w+20;x+=gap){const seed=(Math.sin(x*12.7)+1)/2, bw=gap*(.58+seed*.42), bh=(far?23:32)+seed*(far?43:91);const y=base-bh;ctx.fillStyle=far?`rgba(91,131,158,${.35+seed*.16})`:`rgba(47,77,97,${.76+seed*.2})`;ctx.fillRect(x,y,bw,bh);if(seed>.62){ctx.fillStyle=far?'#c9e6ef77':'#f9d99b88';for(let wy=y+8;wy<base-4;wy+=9)for(let wx=x+4;wx<x+bw-3;wx+=8)if(Math.sin(wx*3+wy*7)>.1)ctx.fillRect(wx,wy,2,3)}if(seed>.84){ctx.fillStyle=far?'#789bb0':'#526e81';ctx.fillRect(x+bw*.48,y-9,2,10)}}}
+function background(t){const horizon=h*.48;ctx.fillStyle=gradient(0,0,0,horizon,[[0,'#52a9e7'],[.55,'#a8dcf4'],[1,'#e1f4f4']]);ctx.fillRect(0,0,w,horizon+2);
+// sun glow
+const sun=ctx.createRadialGradient(w*.78,h*.16,3,w*.78,h*.16,h*.24);sun.addColorStop(0,'#fff8d8a8');sun.addColorStop(.15,'#fff5cf52');sun.addColorStop(1,'#fff3d500');ctx.fillStyle=sun;ctx.fillRect(w*.48,0,w*.52,h*.5);ctx.fillStyle='#fff4c9';ctx.beginPath();ctx.arc(w*.78,h*.16,Math.min(17,h*.045),0,Math.PI*2);ctx.fill();
+cloud(w*.17+(t*.004%1)*w,h*.19,.68);cloud(w*.57-(t*.002%1)*w,h*.12,.48);cloud(w*.91-(t*.003%1)*w,h*.29,.58);
+mountain([[-40,horizon],[w*.06,h*.33],[w*.14,h*.37],[w*.25,h*.25],[w*.34,h*.38],[w*.45,h*.29],[w*.55,h*.4],[w*.66,h*.27],[w*.77,h*.39],[w*.9,h*.31],[w+40,horizon]],'#7599a3');
+mountain([[-40,horizon],[w*.1,h*.4],[w*.2,h*.43],[w*.31,h*.35],[w*.43,h*.44],[w*.56,h*.36],[w*.68,h*.45],[w*.83,h*.34],[w+30,horizon]],'#75a49f');
+skyline(horizon+3,true);ctx.fillStyle='#9dcda9';ctx.fillRect(0,horizon,w,h*.06);skyline(horizon+h*.045,false);
+// warm horizon haze
+ctx.fillStyle=gradient(0,horizon,0,horizon+h*.12,[[0,'#fff2c722'],[1,'#fff2c700']]);ctx.fillRect(0,horizon,w,h*.12)}
+function road(t){const hy=h*.485, cx=w*.5, roadBottom=Math.max(h*1.12,h+50), topW=w*.13,bottomW=w*1.35;poly([[cx-topW,hy],[cx+topW,hy],[cx+bottomW/2,roadBottom],[cx-bottomW/2,roadBottom]],gradient(0,hy,0,h,[[0,'#495d6a'],[.25,'#293943'],[1,'#151e26']]));
+// textured verge and guard rails
+poly([[0,hy],[cx-topW,hy],[cx-bottomW/2,roadBottom],[0,roadBottom]],gradient(0,hy,0,h,[[0,'#78a984'],[1,'#416c58']])) ;poly([[cx+topW,hy],[w,hy],[w,roadBottom],[cx+bottomW/2,roadBottom]],gradient(0,hy,0,h,[[0,'#79a886'],[1,'#426c58']]));
+// shoulders
+poly([[cx-topW,hy],[cx-topW+4,hy],[cx-bottomW/2+13,roadBottom],[cx-bottomW/2,roadBottom]],'#dce4df');poly([[cx+topW-4,hy],[cx+topW,hy],[cx+bottomW/2,roadBottom],[cx+bottomW/2-13,roadBottom]],'#dce4df');
+// road edge rails and studs
+for(let side of [-1,1]){ctx.strokeStyle='#e3f1e4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+side*(topW-6),hy);ctx.lineTo(cx+side*(bottomW*.5-12),roadBottom);ctx.stroke();for(let i=0;i<8;i++){const p=((i/8+travel*.00033)%1), y=hy+(p*p)*(roadBottom-hy), half=topW+(bottomW*.5-topW)*p*p;ctx.fillStyle=i%2?'#f4f2dc':'#d25348';ctx.fillRect(cx+side*(half-12),y,side*0+6+4*p,2+5*p)}}
+// broken lane markings perspective-scaled and moving
+for(let lane of [-1,1])for(let i=0;i<8;i++){const p=((i/8+(travel*.00065)%1)%1);const y=hy+Math.pow(p,1.8)*(roadBottom-hy);const spread=topW+(bottomW*.5-topW)*Math.pow(p,1.8);const x=cx+lane*spread*.34;const len=3+Math.pow(p,1.9)*42;ctx.fillStyle=`rgba(246,249,231,${.35+p*.62})`;ctx.beginPath();ctx.moveTo(x-1-p,y);ctx.lineTo(x+1+p,y);ctx.lineTo(x+2+p,y+len);ctx.lineTo(x-2-p,y+len);ctx.closePath();ctx.fill()}
+// road sheen
+poly([[cx-12,hy],[cx+4,hy],[cx+bottomW*.11,h],[cx+bottomW*.06,h]],'#ffffff08');
+// passing roadside lights with perspective
+for(let side of [-1,1])for(let i=0;i<4;i++){const p=((i/4+travel*.00024)%1), y=hy+Math.pow(p,1.8)*(roadBottom-hy), half=topW+(bottomW*.5-topW)*Math.pow(p,1.8);const x=cx+side*(half+12+p*12), scale=.2+p*.8;if(y<h*.91){ctx.fillStyle='#344c54';ctx.fillRect(x-2*scale,y-27*scale,4*scale,28*scale);ctx.fillStyle='#ffeab0';ctx.beginPath();ctx.arc(x,y-27*scale,3*scale,0,Math.PI*2);ctx.fill()}}
+}
+function wheel(x,y,s,front=false){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowColor='#03070a';ctx.shadowBlur=8;ctx.fillStyle='#080d11';ctx.beginPath();ctx.ellipse(0,0,14,24,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle=gradient(-10,-20,12,22,[[0,'#4d5960'],[.3,'#151c22'],[.52,'#73808a'],[.7,'#11191e'],[1,'#030609']]);ctx.beginPath();ctx.ellipse(0,0,9,18,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#c2d5dc';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,6,13,0,0,Math.PI*2);ctx.stroke();for(let a=0;a<5;a++){ctx.save();ctx.rotate(a*Math.PI*2/5);ctx.strokeStyle='#a7bac4';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(0,-11);ctx.stroke();ctx.restore()}ctx.fillStyle='#d5e0e6';ctx.beginPath();ctx.arc(0,0,2.4,0,Math.PI*2);ctx.fill();if(front){ctx.fillStyle='#d9ecf4';ctx.fillRect(-13,-16,3,7)}ctx.restore()}
+function car(t){const cx=w*.5+steer*w*.105, base=h*.91, scale=Math.min(w/900,h/360,1.35), bob=Math.sin(t*.012)*Math.min(1,speed/150)*1.5;
+ctx.save();ctx.translate(cx,base+bob);ctx.scale(scale,scale);
+// ground shadow and reflection
+ctx.fillStyle='#06101980';ctx.beginPath();ctx.ellipse(0,2,140,21,0,0,Math.PI*2);ctx.fill();ctx.save();ctx.globalAlpha=.16;ctx.translate(0,13);ctx.scale(1,-.2);poly([[-113,-13],[-94,-43],[-63,-72],[-36,-83],[36,-83],[63,-72],[94,-43],[113,-13],[92,5],[-92,5]],'#48bde8');ctx.restore();
+// rear wing/spoiler
+ctx.fillStyle='#090f15';poly([[-78,-66],[-64,-71],[-56,-59],[-56,-54],[-76,-54]],'#0a1119');poly([[78,-66],[64,-71],[56,-59],[56,-54],[76,-54]],'#0a1119');poly([[-88,-72],[88,-72],[83,-65],[-84,-65]],gradient(0,-75,0,-64,[[0,'#e63847'],[.35,'#171c24'],[1,'#080c12']]));ctx.fillStyle='#aebec4';ctx.fillRect(-75,-74,150,2);
+// tires behind shell
+wheel(-91,-24,1.03);wheel(91,-24,1.03);
+// lower chassis
+poly([[-111,-14],[-99,-42],[-75,-62],[-51,-76],[-31,-82],[31,-82],[51,-76],[75,-62],[99,-42],[111,-14],[100,-2],[-100,-2]],gradient(0,-80,0,0,[[0,'#080e15'],[.45,'#222c35'],[1,'#070b10']]));
+// main sculpted body panels
+poly([[-105,-17],[-93,-43],[-67,-64],[-43,-80],[-22,-85],[22,-85],[43,-80],[67,-64],[93,-43],[105,-17],[93,-7],[-93,-7]],gradient(0,-88,0,-6,[[0,'#9de9ff'],[.08,'#248cba'],[.22,'#1c5f8c'],[.44,'#101d2d'],[.7,'#0578a9'],[.88,'#0e2939'],[1,'#101820']]));
+// body side facets blue + red pinstripes
+poly([[-105,-17],[-93,-43],[-79,-51],[-72,-22],[-86,-9]],gradient(-100,-45,-74,-10,[[0,'#04121d'],[.4,'#16b6e4'],[1,'#092438']]));poly([[105,-17],[93,-43],[79,-51],[72,-22],[86,-9]],gradient(100,-45,74,-10,[[0,'#04121d'],[.4,'#16b6e4'],[1,'#092438']]));
+poly([[-96,-34],[-81,-51],[-73,-48],[-85,-24],[-101,-18]],'#f33d4b');poly([[96,-34],[81,-51],[73,-48],[85,-24],[101,-18]],'#f33d4b');
+// hood center inset and racing slash
+poly([[-45,-76],[-22,-83],[-12,-82],[-21,-30],[-47,-20],[-61,-37]],gradient(-50,-80,-25,-23,[[0,'#62d9fc'],[.4,'#12628d'],[1,'#091625']]));poly([[45,-76],[22,-83],[12,-82],[21,-30],[47,-20],[61,-37]],gradient(50,-80,25,-23,[[0,'#62d9fc'],[.4,'#12628d'],[1,'#091625']]));poly([[-7,-81],[7,-81],[16,-27],[0,-19],[-16,-27]],'#c92c3f');poly([[-3,-78],[3,-78],[8,-35],[0,-30],[-8,-35]],'#ef5360');
+// windshield and roof
+poly([[-44,-77],[-30,-105],[-21,-115],[21,-115],[30,-105],[44,-77],[25,-70],[-25,-70]],gradient(0,-116,0,-69,[[0,'#152c41'],[.25,'#40738c'],[.48,'#111e2a'],[.8,'#07131d'],[1,'#124768']]));poly([[-36,-101],[-23,-112],[-3,-112],[-7,-80],[-35,-81]],'#bfeeff30');poly([[3,-112],[22,-112],[34,-99],[37,-81],[8,-80]],'#4ec9e7');ctx.strokeStyle='#95d8e9';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-112);ctx.lineTo(0,-72);ctx.stroke();
+// roof/glass highlight
+poly([[-25,-114],[-19,-122],[19,-122],[25,-114],[18,-110],[-18,-110]],gradient(0,-122,0,-110,[[0,'#5e8a9f'],[.4,'#0a1a28'],[1,'#173347']]));ctx.strokeStyle='#8de8ff77';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-26,-107);ctx.lineTo(-40,-80);ctx.moveTo(26,-107);ctx.lineTo(40,-80);ctx.stroke();
+// headlights, sculpted bright optics
+for(const s of [-1,1]){ctx.save();ctx.translate(s*75,-45);ctx.rotate(s*-.12);ctx.fillStyle='#111d2a';ctx.beginPath();ctx.ellipse(0,0,20,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=gradient(0,-4,0,4,[[0,'#ffffff'],[.35,'#bdf8ff'],[1,'#35b9ff']]);ctx.beginPath();ctx.ellipse(0,0,16,3.3,0,0,Math.PI*2);ctx.fill();ctx.shadowColor='#8deaff';ctx.shadowBlur=12;ctx.fillStyle='#fff';ctx.fillRect(-11,-1,18,1.5);ctx.restore()}
+// grille / bumper
+poly([[-25,-26],[-16,-33],[16,-33],[25,-26],[20,-17],[-20,-17]],gradient(0,-33,0,-17,[[0,'#263b49'],[1,'#04080c']]));ctx.strokeStyle='#8399a2';ctx.lineWidth=1;for(let y=-29;y<=-20;y+=3){ctx.beginPath();ctx.moveTo(-15,y);ctx.lineTo(15,y);ctx.stroke()}poly([[-85,-15],[-52,-23],[-36,-18],[-48,-10],[-82,-9]],'#08131b');poly([[85,-15],[52,-23],[36,-18],[48,-10],[82,-9]],'#08131b');poly([[-103,-14],[-65,-11],[-50,-5],[-96,-6]],'#d63242');poly([[103,-14],[65,-11],[50,-5],[96,-6]],'#d63242');
+// front wheels foreground detail
+wheel(-73,-13,.8,true);wheel(73,-13,.8,true);
+// fender/rim blue arcs
+ctx.strokeStyle='#53d9ff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(-73,-13,13,21,-.08,Math.PI*1.08,Math.PI*1.92);ctx.stroke();ctx.beginPath();ctx.ellipse(73,-13,13,21,.08,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+// front lip
+poly([[-92,-5],[-50,-10],[-25,-7],[0,-5],[25,-7],[50,-10],[92,-5],[88,0],[-88,0]],gradient(0,-9,0,0,[[0,'#62727c'],[.45,'#101820'],[1,'#05080b']]));ctx.fillStyle='#ef3848';ctx.fillRect(-17,-8,34,2);
+// subtle body shine
+ctx.strokeStyle='#c5f6ff99';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-89,-43);ctx.quadraticCurveTo(-48,-81,-27,-81);ctx.moveTo(89,-43);ctx.quadraticCurveTo(48,-81,27,-81);ctx.stroke();
+// model badge
+ctx.fillStyle='#f8e5be';ctx.font='700 5px sans-serif';ctx.textAlign='center';ctx.fillText('TX166RC',0,-11);
+ctx.restore();
+}
+function addParticle(x,y,color,vx,vy,size,life){particles.push({x,y,color,vx,vy,size,life,max:life})}
+function effects(dt,t){const cx=w*.5+steer*w*.105,base=h*.91,scale=Math.min(w/900,h/360,1.35);
+if(boost>0){for(let side of [-1,1]){const x=cx+side*35*scale+(Math.random()-.5)*3,y=base-3*scale;addParticle(x,y,Math.random()>.5?'#56dfff':'#ff9b36',(Math.random()-.5)*19,-(45+Math.random()*65),3+Math.random()*5,.22+Math.random()*.24)}}
+if(steerTarget&&speed>40){for(let side of [-1,1])if(Math.random()<dt*14)addParticle(cx+side*74*scale,base-8*scale,'#c7d1d2',(Math.random()-.5)*48,Math.random()*-24,3+Math.random()*7,.34+Math.random()*.44)}
+if(braking>0&&speed>15){for(let side of [-1,1])if(Math.random()<dt*11)addParticle(cx+side*73*scale,base-2*scale,'#d7e2e4',(Math.random()-.5)*30,-Math.random()*24,4+Math.random()*8,.4+Math.random()*.5)}
+for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;if(p.life<=0){particles.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.985,dt*60);p.vy-=speed*.001*dt;ctx.globalAlpha=clamp(p.life/p.max,0,1)*.66;ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=p.size*2;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(.6+.5*(1-p.life/p.max)),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}ctx.globalAlpha=1}
+const held=new Set();let gasTimer=0;
+function act(name){if(name==='gas'){speed=clamp(speed+10,0,380);held.add('gas');gasTimer=0}
+else if(name==='brake'){speed=clamp(speed-20,0,380);held.add('brake');braking=.18}
+else if(name==='nos'){speed=clamp(speed+50,0,380);boost=1.15}
+else if(name==='left'){held.add('left');steerTarget=-1}
+else if(name==='right'){held.add('right');steerTarget=1}
+else if(name==='pause'){paused=!paused;pausedOverlay.classList.toggle('show',paused);document.querySelector('[data-action="pause"]').classList.toggle('is-paused',paused);document.querySelector('[data-action="pause"] span').textContent=paused?'RESUME':'PAUSE';document.querySelector('[data-action="pause"] svg').innerHTML=paused?'<path d="m8 5 12 7-12 7z"/>':'<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>';if(paused)held.clear()}}
+function release(name){held.delete(name);if(name==='left'||name==='right'){if(!held.has('left')&&!held.has('right'))steerTarget=0;else steerTarget=held.has('left')?-1:1}if(name==='brake')braking=0}
+document.querySelectorAll('.control').forEach(button=>{const action=button.dataset.action;button.addEventListener('pointerdown',e=>{e.preventDefault();button.classList.add('pressed');try{button.setPointerCapture(e.pointerId)}catch{}act(action)});const up=e=>{button.classList.remove('pressed');release(action)};button.addEventListener('pointerup',up);button.addEventListener('pointercancel',up);button.addEventListener('lostpointercapture',up);button.addEventListener('contextmenu',e=>e.preventDefault())});
+window.addEventListener('keydown',e=>{const map={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'nos',KeyP:'pause',Escape:'pause'};const a=map[e.code];if(a){e.preventDefault();if(!e.repeat||a==='gas'||a==='brake'||a==='left'||a==='right')act(a)}});
+window.addEventListener('keyup',e=>{const map={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};if(map[e.code])release(map[e.code])});window.addEventListener('blur',()=>{held.clear();steerTarget=0;braking=0});
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.04,(now-last)/1000||0);last=now;if(!paused){gasTimer+=dt;if(held.has('gas')){if(gasTimer>.16){speed=clamp(speed+28*dt,0,380)}}else speed=Math.max(0,speed-(4+speed*.018)*dt);if(held.has('brake'))speed=Math.max(0,speed-112*dt);steer+=(steerTarget-steer)*Math.min(1,dt*6.5);boost=Math.max(0,boost-dt);braking=Math.max(0,braking-dt);travel+=speed*dt*1.35;shake=steerTarget&&speed>130?Math.sin(now*.04)*2:0;
+ctx.save();if(shake)ctx.translate(shake,0);background(now);road(now);effects(dt,now);car(now);ctx.restore();speedEl.textContent=Math.round(speed);meter.style.width=`${speed/380*100}%`}
+else{background(now);road(now);car(now);effects(0,now)}}requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
